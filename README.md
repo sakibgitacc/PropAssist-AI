@@ -84,20 +84,36 @@ Notes:
 
 ## Application Screenshots
 
-> Screenshots have not been added to the repository yet. The table below lists the screens to capture. Save them in `docs/screenshots/` using these names, then uncomment the matching image lines in the README source.
+### 1. Authentication & Instant Access Persona
+![Login & Instant Access Persona](docs/screenshots/01-login-persona.jpg)
 
-| # | Category | Screen | Suggested file | Route |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | Authentication and user experience | Landing page | `landing-page.png` | `/` |
-| 2 | Authentication and user experience | Login / registration | `login-register.png` | `/login` |
-| 3 | Buyer portal | Project listing | `property-listing.png` | `/projects` |
-| 4 | Buyer portal | Buyer dashboard | `buyer-dashboard.png` | `/buyer/dashboard` |
-| 5 | Admin and sales dashboards | Super Admin dashboard | `admin-dashboard.png` | `/admin/dashboard` |
-| 6 | Admin and sales dashboards | Sales Executive dashboard | `sales-executive-dashboard.png` | `/executive/dashboard` |
-| 7 | AI property assistant | Chat assistant | `ai-property-assistant.png` | `/chat` |
-| 8 | Lead and site visit management | Lead management | `lead-management.png` | `/leads` |
-| 9 | Lead and site visit management | Site visit booking / slots | `site-visit-management.png` | `/book-visit`, `/slots` |
-| 10 | Booking and payment | Payments / receipts | `payment-management.png` | Buyer and admin dashboards |
+### 2. Buyer Portal & Enquiry Management
+| Buyer Dashboard Overview | My Active Enquiries |
+| :---: | :---: |
+| ![Buyer Dashboard](docs/screenshots/02-buyer-dashboard.jpg) | ![Buyer Enquiries](docs/screenshots/03-buyer-enquiries.jpg) |
+
+### 3. Multilingual AI Property Advisor (English / Hindi / Gujarati)
+![AI Property Advisor](docs/screenshots/04-ai-advisor-multilingual.png)
+
+### 4. Live Video Consultations & In-App Chat
+| Video Consultation Request | Embedded Consultation Room |
+| :---: | :---: |
+| ![Video Consultation Request](docs/screenshots/05-video-consultation-request.jpg) | ![Video Consultation Room](docs/screenshots/06-video-consultation-room.png) |
+
+| Jitsi Meet Video Call | In-App Chat with Sales Executive |
+| :---: | :---: |
+| ![Jitsi Video Call](docs/screenshots/07-jitsi-video-call.png) | ![In-App Chat](docs/screenshots/08-in-app-chat.png) |
+
+### 5. Verified Payments Ledger & Official Receipts (Razorpay)
+![Buyer Payments & Receipts](docs/screenshots/09-buyer-payments-ledger.jpg)
+
+### 6. Role-Based Admin & Sales Dashboards
+| Super Admin Dashboard | Sales Head Dashboard |
+| :---: | :---: |
+| ![Super Admin Dashboard](docs/screenshots/10-super-admin-dashboard.jpg) | ![Sales Head Dashboard](docs/screenshots/11-sales-head-dashboard.jpg) |
+
+#### Sales Executive Workstation
+![Sales Executive Dashboard](docs/screenshots/12-sales-executive-dashboard.jpg)
 | 11 | Booking and payment | Property booking | `property-booking.png` | Buyer dashboard |
 | 12 | Real-time communication | In-app chat | `real-time-chat.png` | Dashboard chat modal |
 | 13 | Real-time communication | Video consultation | `video-consultation.png` | `/call/:token` |
