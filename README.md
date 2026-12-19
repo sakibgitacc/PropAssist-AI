@@ -1,632 +1,705 @@
-# PropAssist AI — Enterprise Real Estate Automation Platform
+<div align="center">
 
-> **AI-Powered Residential Lead Engagement, Qualification, Telephony & Settlement Operating System**  
-> Tailored for Residential Property Developers in Ahmedabad, Gujarat (2 Live Projects, 420 Luxury Apartments, 2 & 3 BHK Configurations, ₹65 Lakh – ₹1.2 Crore).
+# PropAssist AI
+
+**AI-assisted real estate sales platform: multilingual enquiry handling, lead management, site visits, bookings and verified payments in one system.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-propassist--frontend.onrender.com-C8814F?style=for-the-badge)](https://propassist-frontend.onrender.com)
+[![GitHub](https://img.shields.io/badge/GitHub-sakibgitacc%2FPropAssist--AI-181717?style=for-the-badge&logo=github)](https://github.com/sakibgitacc/PropAssist-AI)
+
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express_4-339933?logo=nodedotjs&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?logo=postgresql&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-4-010101?logo=socketdotio&logoColor=white)
+![Groq](https://img.shields.io/badge/AI-Groq_LLM-F55036)
+![Razorpay](https://img.shields.io/badge/Payments-Razorpay-0C2451)
+![Jitsi](https://img.shields.io/badge/Video-Jitsi_Meet-97979A)
+![Swagger](https://img.shields.io/badge/API_Docs-Swagger_UI-85EA2D?logo=swagger&logoColor=black)
+
+</div>
+
+PropAssist AI is a full-stack platform for residential property developers. A buyer can ask a multilingual AI assistant about projects, enquire, book a site visit, chat with a sales executive, pay a booking amount through Razorpay and receive a receipt and allotment letter. Sales teams manage the same pipeline from role-specific dashboards.
+
+> **Live application:** [https://propassist-frontend.onrender.com](https://propassist-frontend.onrender.com)
 
 ---
 
-## 1. Project Overview
+## Table of Contents
 
-**PropAssist AI** is an enterprise-grade AI real estate automation platform designed to solve the critical lead response and sales conversion challenge for large-scale residential developments. Residential developers in high-growth markets like Ahmedabad receive over 3,000 inquiries monthly from diverse acquisition channels (property portals, social ads, hoarding calls, website forms). Without sub-second automated engagement, over 70% of high-intent buyers go cold.
-
-PropAssist AI provides an autonomous, multilingual conversational AI pipeline integrated with strict Role-Based Access Control (RBAC), atomic site-visit scheduling, outbound click-to-call telephony, Razorpay payment verification, instant PDF receipt and allotment issuance, and automated background reminder workers.
+1. [Introduction](#introduction)
+2. [Live Demo](#live-demo)
+3. [Application Screenshots](#application-screenshots)
+4. [Key Features](#key-features)
+5. [Technology Stack](#technology-stack)
+6. [Application Architecture](#application-architecture)
+7. [Role-Based Workflow](#role-based-workflow)
+8. [Project Structure](#project-structure)
+9. [Installation and Local Setup](#installation-and-local-setup)
+10. [Environment Variables](#environment-variables)
+11. [API Documentation](#api-documentation)
+12. [Testing and Quality Assurance](#testing-and-quality-assurance)
+13. [Deployment](#deployment)
+14. [AI-Assisted Development Experience (Code0)](#ai-assisted-development-experience-code0)
+15. [Challenges and Solutions](#challenges-and-solutions)
+16. [Known Limitations](#known-limitations)
+17. [Future Enhancements](#future-enhancements)
+18. [Author and Contact](#author-and-contact)
 
 ---
 
-## 2. Completed Backend Features
+## Introduction
 
-| Business Module | Functional Implementation Status | Integration Mode |
+Property developers typically handle buyer interest across disconnected tools: enquiry forms, phone calls, spreadsheets, messaging apps and separate payment records. That causes predictable problems:
+
+| Problem | How PropAssist AI addresses it |
+| :--- | :--- |
+| Manual enquiry handling | An AI assistant answers project questions and captures leads automatically. |
+| Slow responses to buyers | The assistant replies immediately in English, Hindi or Gujarati and can hand over to a human. |
+| Untracked or duplicated leads | Leads are de-duplicated by phone and email, with assignment history and internal notes. |
+| Complicated booking | Buyers pick a unit and pay through Razorpay; the server verifies the payment signature before recording it. |
+| Site visit scheduling conflicts | Slot booking runs inside a database transaction that enforces slot capacity. |
+| Payment and document tracking | Verified payments generate PDF receipts; fully paid bookings produce allotment letters. |
+| Buyer and sales team communication gaps | In-app chat (Socket.IO), WhatsApp click-to-chat, Jitsi video consultations and WebRTC audio calls. |
+
+---
+
+## Live Demo
+
+| Resource | Link |
+| :--- | :--- |
+| Deployed frontend | [https://propassist-frontend.onrender.com](https://propassist-frontend.onrender.com) |
+| Source code | [https://github.com/sakibgitacc/PropAssist-AI](https://github.com/sakibgitacc/PropAssist-AI) |
+
+Notes:
+
+- The frontend is hosted on Render. On Render's free tier, services can take a short while to wake up after inactivity, so the first request may be slow.
+- Buyers can self-register at `/login`. Staff accounts are provisioned by an administrator.
+<!-- EDIT: add the verified backend URL and demo-account instructions here if you want them public. See the review notes delivered with this README. -->
+
+---
+
+## Application Screenshots
+
+> Screenshots have not been added to the repository yet. The table below lists the screens to capture. Save them in `docs/screenshots/` using these names, then uncomment the matching image lines in the README source.
+
+| # | Category | Screen | Suggested file | Route |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | Authentication and user experience | Landing page | `landing-page.png` | `/` |
+| 2 | Authentication and user experience | Login / registration | `login-register.png` | `/login` |
+| 3 | Buyer portal | Project listing | `property-listing.png` | `/projects` |
+| 4 | Buyer portal | Buyer dashboard | `buyer-dashboard.png` | `/buyer/dashboard` |
+| 5 | Admin and sales dashboards | Super Admin dashboard | `admin-dashboard.png` | `/admin/dashboard` |
+| 6 | Admin and sales dashboards | Sales Executive dashboard | `sales-executive-dashboard.png` | `/executive/dashboard` |
+| 7 | AI property assistant | Chat assistant | `ai-property-assistant.png` | `/chat` |
+| 8 | Lead and site visit management | Lead management | `lead-management.png` | `/leads` |
+| 9 | Lead and site visit management | Site visit booking / slots | `site-visit-management.png` | `/book-visit`, `/slots` |
+| 10 | Booking and payment | Payments / receipts | `payment-management.png` | Buyer and admin dashboards |
+| 11 | Booking and payment | Property booking | `property-booking.png` | Buyer dashboard |
+| 12 | Real-time communication | In-app chat | `real-time-chat.png` | Dashboard chat modal |
+| 13 | Real-time communication | Video consultation | `video-consultation.png` | `/call/:token` |
+
+<!--
+Uncomment each block once the image exists in docs/screenshots/.
+
+### Authentication and User Experience
+![Landing page](docs/screenshots/landing-page.png)
+*Cinematic landing page.*
+![Login and registration](docs/screenshots/login-register.png)
+*Login and buyer registration.*
+
+### Buyer Portal
+![Project listing](docs/screenshots/property-listing.png)
+![Buyer dashboard](docs/screenshots/buyer-dashboard.png)
+
+### Admin and Sales Dashboards
+![Super Admin dashboard](docs/screenshots/admin-dashboard.png)
+![Sales Executive dashboard](docs/screenshots/sales-executive-dashboard.png)
+
+### AI Property Assistant
+![AI property assistant](docs/screenshots/ai-property-assistant.png)
+
+### Lead and Site Visit Management
+![Lead management](docs/screenshots/lead-management.png)
+![Site visit management](docs/screenshots/site-visit-management.png)
+
+### Booking and Payment Management
+![Property booking](docs/screenshots/property-booking.png)
+![Payment management](docs/screenshots/payment-management.png)
+
+### Real-Time Communication
+![Real-time chat](docs/screenshots/real-time-chat.png)
+![Video consultation](docs/screenshots/video-consultation.png)
+-->
+
+---
+
+## Key Features
+
+Legend: **Core** means the feature works with no third-party credentials. **Optional** means it needs external credentials, or falls back to a simulator or local engine when they are absent.
+
+### Authentication and Security
+
+| Feature | Details | Status |
 | :--- | :--- | :--- |
-| **Authentication & RBAC** | JWT verification, bcrypt password hashing, session validation, 4 strict roles. | **Fully Functional & Active** |
-| **Lead Capture & Deduplication** | 10-digit normalized phone & email deduplication, activity timeline, assignment history. | **Fully Functional & Active** |
-| **Role-Based Lead Assignment** | 1-Click round-robin & manual allocation to executives; immediate access revocation upon reassignment. | **Fully Functional & Active** |
-| **Multilingual AI Consultant** | Groq LLaMA 3.3 70B integration with project fact sheets (English, Hindi, Gujarati). | **Active (Groq API + Safe Offline Fallback)** |
-| **Site Visit Management** | Atomic double-booking prevention using transactional DB locks, capacity controls, rescheduling. | **Fully Functional & Active** |
-| **Razorpay Payments** | Order creation, HMAC-SHA256 signature verification, webhook handler, idempotency locks. | **Active (Razorpay SDK + Safe Verified Simulator)** |
-| **Verified PDF Receipts** | Binary PDF generation (`pdfkit`) with developer seal, transaction hash, and ownership validation. | **Fully Functional & Active** |
-| **Property Booking & Allotment** | Unit status locking (`Available` → `Booked` → `Allotted`), management approvals, PDF Allotment Letters. | **Fully Functional & Active** |
-| **WhatsApp Click-to-Chat** | Official `https://wa.me/` deep links, dynamic Indian phone validation, EN/HI/GU templates, activity logging. | **Fully Functional & Active (Zero API Keys)** |
-| **Video Calling (Jitsi Meet)** | Free hosted Jitsi IFrame API, buyer consultation requests, executive scheduling, camera/mic controls. | **Fully Functional & Active** |
-| **WebRTC Audio Calling** | In-app browser-to-browser P2P audio calling via Socket.IO signaling, public Google STUN, zero telecom fees. | **Fully Functional & Active** |
-| **In-App Real-Time Chat** | Socket.IO messaging with DB persistence, typing indicators, read receipts, unread badges, RBAC isolation. | **Fully Functional & Active** |
-| **Background Reminder Worker** | 24-hour and 2-hour automated site visit alerts, cron runner, retry handling. | **Fully Functional & Active** |
-| **API Configuration Dashboard** | Super Admin live status cards for all 7 integrations with masked keys and live connection tests. | **Fully Functional & Active** |
-| **Swagger/OpenAPI Docs** | Interactive API exploration documentation hosted at `/api/docs`. | **Fully Functional & Active** |
-| **System Health Check** | DB latency measurement, user record audits, integration status inspection at `/api/health`. | **Fully Functional & Active** |
+| JWT authentication | Bearer tokens signed with `JWT_SECRET`; each request re-loads the user from the database. | Core |
+| Password hashing | `bcryptjs` (10 rounds). | Core |
+| Role-based access control | `requireRole` middleware on the backend; `ProtectedRoute` on the frontend. | Core |
+| Public registration is buyer-only | Any `role` sent to `/api/auth/register` is ignored; staff are created via `/api/auth/create-staff`. | Core |
+| First Super Admin lock | `/api/auth/first-super-admin` is locked once an admin exists (covered by tests). | Core |
+| Request validation | Zod schemas via the `validateBody` middleware. | Core |
+| Audit log | `AuditLog` model with an admin-only read endpoint. | Core |
+| Supabase Auth sync, Row Level Security | Optional Supabase sign-in/registration; RLS policies are provided in `database/rls_policies.sql`. | Optional |
+
+### Property Management
+
+- Project listing and detail endpoints (public) with images and a fact sheet per project.
+- Unit inventory (`Unit` model: tower, floor, configuration, areas, base price) with statuses `Available`, `Blocked`, `Booked`, `Allotted`.
+- Fact sheet editor for Admin and Sales Head (`PUT /api/projects/:id/factsheet`).
+
+### AI Property Assistant
+
+- Groq chat completions; model comes from `GROQ_MODEL` (default `llama-3.3-70b-versatile`).
+- English, Hindi and Gujarati responses.
+- Answers are grounded in each project's fact sheet; the system prompt forbids inventing prices, RERA numbers or discounts.
+- Conversations and messages are stored; a human-handoff endpoint (`POST /api/ai/handoff`) exists.
+- **Offline fallback:** without a valid `GROQ_API_KEY`, a built-in rule-based engine replies in the three languages. *(Optional integration, fallback is Core.)*
+
+### Lead Management
+
+- Lead capture (`POST /api/leads`) with duplicate detection by normalised phone and email; duplicates return HTTP 409 for unauthenticated flows or update the existing record for authenticated buyers.
+- Manual lead assignment (`POST /api/leads/:id/assign`) restricted to Admin and Sales Head. Each assignment is recorded in `LeadAssignment`, in one transaction with the lead update.
+- Internal notes, status pipeline (`New`, `Contacted`, `Qualified`, `Visit Scheduled`, `Visited`, `Negotiation`, `Converted`, `Lost`), follow-up scheduler (`FollowUp`) and in-app notifications.
+- Executives see only leads assigned to them; reassignment removes the previous executive's access (covered by tests).
+
+### Site Visit Management
+
+- Admin and Sales Head create slots with a capacity; buyers book, cancel and reschedule.
+- Booking and rescheduling run in Prisma interactive transactions that re-check `bookedCount < capacity`, so concurrent requests cannot overbook a slot.
+- Reminder records are created for bookings. `POST /api/reminders/process` marks due reminders as **Simulated**; it does not send real messages.
+
+### Booking and Payment
+
+- Razorpay order creation, then server-side HMAC-SHA256 signature verification (`crypto.timingSafeEqual`) before a payment is marked verified.
+- Webhook endpoint with signature verification; payments carry a unique `idempotencyKey` and `receiptNumber`.
+- Unverified payments do not produce receipts (covered by tests).
+- PDF receipts and allotment letters generated with PDFKit.
+- Property booking links a buyer to a unit; paid percentage drives status (`Confirmed (Token Paid)`, `Confirmed (10% Advance Paid)`, `Fully Paid & Allotted`). Admin and Sales Head can update booking status.
+- Without Razorpay keys, a **test-mode simulator** is used. *(Optional integration.)*
+
+### Communication
+
+| Capability | Implementation | Credentials needed |
+| :--- | :--- | :--- |
+| In-app real-time chat | Socket.IO rooms per conversation, typing indicators, read receipts, unread notifications | None |
+| WhatsApp click-to-chat | Server generates `wa.me` links with English/Hindi/Gujarati templates and logs `WHATSAPP_LINK_OPENED`. This opens WhatsApp; it does not send messages through an API. | None |
+| Video consultations | Jitsi Meet (`meet.jit.si` by default) via secure call tokens (`/call/:token`) | None |
+| WebRTC audio calls | Peer-to-peer audio, signalling through Socket.IO, Google public STUN server | None |
+| SMS | `sms.service.js` (SMS gateway integration for staff) | `SMS_API_KEY` and related (Optional) |
 
 ---
 
-## Active Integrations Checklist
+## Technology Stack
 
-The platform uses only verified, direct, and zero-cost communication integrations. All paid telephony providers and paid WhatsApp Cloud APIs have been removed completely.
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, JavaScript (JSX), Vite 5, Tailwind CSS 3, React Router 6, Axios, Recharts, Socket.IO client, Three.js with React Three Fiber and Drei, GSAP, Leaflet, Lucide icons |
+| **Backend** | Node.js, Express 4, REST APIs, Socket.IO 4, Zod, JSON Web Tokens, bcryptjs, PDFKit, Swagger UI |
+| **Database** | Prisma ORM 5, PostgreSQL (Supabase in production), Supabase JS client, SQL scripts for RLS |
+| **AI** | Groq API, default model `llama-3.3-70b-versatile` (configurable) |
+| **Integrations** | Razorpay, Jitsi Meet, WebRTC, WhatsApp click-to-chat (`wa.me`) |
+| **Tooling** | Git, GitHub, Postman (collection in `docs/`), Node's built-in test runner |
 
-| Integration | Capability | Status | Required Credentials / URL |
-| :--- | :--- | :--- | :--- |
-| **1. Supabase** | PostgreSQL database with connection pooling, Auth, RLS & Storage | Active | `DATABASE_URL`, `DIRECT_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` ([Portal](https://supabase.com/dashboard)) |
-| **2. Groq** | LLaMA 3.3 70B multilingual property consultant (EN, HI, GU) | Active | `GROQ_API_KEY`, `GROQ_MODEL` ([Portal](https://console.groq.com/keys)) |
-| **3. Razorpay** | Token advance booking payments & HMAC-SHA256 signature verification | Active | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` ([Portal](https://dashboard.razorpay.com)) |
-| **4. Jitsi** | Free hosted (`meet.jit.si`) / self-hosted video consultations | Active | Zero keys required (`JITSI_DOMAIN=meet.jit.si`) |
-| **5. WebRTC** | App-to-app P2P browser voice calling via Socket.IO signaling | Active | Zero keys required (Public Google STUN built-in) |
-| **6. Socket.IO** | Real-time in-app chat, typing indicators, unread counters & signaling | Active | Zero external accounts (Built into HTTP server) |
-| **7. WhatsApp Click-to-Chat** | Official `https://wa.me/` direct messaging with prefilled templates | Active | Zero keys, tokens, or Meta Developer accounts required |
+The application does **not** use MongoDB and is not a MERN application. The data layer is PostgreSQL through Prisma.
 
 ---
 
-## 3. System Architecture
+## Application Architecture
 
 ```mermaid
 flowchart TD
-    subgraph Clients["Presentation Layer"]
-        BuyerClient["Buyer Portal (Web / Mobile)"]
-        ExecClient["Sales Executive CRM"]
-        HeadClient["Sales Head Dashboard"]
-        AdminClient["Super Admin Suite"]
+    subgraph Client["React Frontend (Vite)"]
+        UI["Pages and role dashboards"]
+        Guard["ProtectedRoute and AuthContext"]
+        API["Axios client with JWT interceptor"]
+        WS["Socket.IO client"]
     end
 
-    subgraph Gateway["API & Security Boundary"]
-        ReverseProxy["Express.js REST Engine :5000"]
-        JWTAuth["JWT Guard & Strict RBAC Middleware"]
-        DataIsolation["Ownership & Tenant Isolation Layer"]
+    subgraph Server["Express.js Backend"]
+        MW["Middleware: CORS, JSON parsing, authenticateToken, requireRole, Zod validation"]
+        subgraph Services["REST route modules and services"]
+            AUTH["Auth and Users"]
+            PROJ["Projects and Fact Sheets"]
+            LEAD["Lead Management"]
+            SLOT["Site Visit Slots and Bookings"]
+            BOOK["Property Booking"]
+            PAY["Payments and Receipts"]
+            AI["AI Assistant"]
+            CHAT["Chat, Calls, Communication"]
+            ANALYTICS["Analytics, Audit, Integrations"]
+        end
+        SOCK["Socket.IO service"]
+        PDF["PDF service"]
     end
 
-    subgraph CoreServices["Backend Micro-Services"]
-        LeadService["Lead Capture & Deduplication"]
-        SlotService["Atomic Slot Concurrency Engine"]
-        AIService["Multilingual AI Consultant Engine"]
-        PaymentService["Razorpay Payment & Webhook Service"]
-        BookingService["Unit Reservation & Allotment Engine"]
-        PDFService["PDFKit Document Generation Service"]
+    DB[("PostgreSQL via Prisma ORM")]
+
+    subgraph External["External services"]
+        GROQ["Groq LLM API"]
+        RZP["Razorpay"]
+        JITSI["Jitsi Meet"]
+        SUPA["Supabase Auth and Storage"]
+        WA["WhatsApp wa.me links"]
+        STUN["Google STUN (WebRTC)"]
     end
 
-    subgraph ExternalAdapters["Third-Party Gateways & Collaboration (7 Core Integrations)"]
-        Groq["Groq Cloud LLM (LLaMA 3.3 70B)"]
-        Razorpay["Razorpay Payments Gateway"]
-        WhatsApp["WhatsApp Click-to-Chat (wa.me)"]
-        Jitsi["Jitsi Meet (Free Hosted / Self-Hosted)"]
-        WebRTC["WebRTC In-App P2P Audio Calling"]
-        SocketIO["Socket.IO Real-Time Chat & Signaling Engine"]
-        SupabaseIntegration["Supabase Auth & Storage Engine"]
-    end
+    UI --> Guard --> API
+    API -->|"HTTPS and Bearer JWT"| MW
+    WS <-->|"WebSocket"| SOCK
+    MW --> AUTH & PROJ & LEAD & SLOT & BOOK & PAY & AI & CHAT & ANALYTICS
+    PAY --> PDF
+    BOOK --> PDF
+    AUTH & PROJ & LEAD & SLOT & BOOK & PAY & AI & CHAT & ANALYTICS & SOCK --> DB
+    AI --> GROQ
+    PAY --> RZP
+    AUTH --> SUPA
+    CHAT --> WA
+    CHAT --> JITSI
+    SOCK -.->|"signalling"| STUN
+```
 
-    subgraph StorageLayer["Data & Persistence"]
-        DB[(Supabase PostgreSQL / SQLite Dev DB)]
-        BackgroundWorker["Background Notification Worker (60s loop)"]
-    end
+### Request-response lifecycle
 
-    BuyerClient --> ReverseProxy
-    ExecClient --> ReverseProxy
-    HeadClient --> ReverseProxy
-    AdminClient --> ReverseProxy
+1. A React page calls the Axios client in `frontend/src/api/client.js`. The base URL is `VITE_API_URL` (with `/api` appended if missing), or `/api` in development, which Vite proxies to `http://localhost:5000`.
+2. An interceptor attaches `Authorization: Bearer <token>` from `localStorage` (`propassist_token`).
+3. Express parses the body, then `authenticateToken` verifies the JWT and loads the user from the database. `requireRole` checks permissions where the route needs it, and `validateBody` validates input with Zod.
+4. The route handler queries PostgreSQL through Prisma. Multi-step writes (slot booking, lead assignment) use transactions.
+5. The handler returns JSON of the form `{ success, ... }`. Errors use `{ success: false, error }`, with a `details` array for validation errors. Unknown routes return a 404 JSON body and unhandled errors return a generic 500.
+6. On a 401 the frontend client clears the stored token and user (except on `/login`, `/chat` and `/call` pages; see `client.js`). Real-time events (chat, typing, call signalling) travel over Socket.IO rather than REST.
 
-    ReverseProxy --> JWTAuth
-    JWTAuth --> DataIsolation
-    DataIsolation --> CoreServices
+---
 
-    AIService <--> Groq
-    PaymentService <--> Razorpay
-    LeadService --> WhatsApp
-    LeadService --> Jitsi
-    LeadService --> SocketIO
-    LeadService --> MSG91
-    BookingService --> PDFService
-    PaymentService --> PDFService
+## Role-Based Workflow
 
-    CoreServices <--> DB
-    BackgroundWorker <--> DB
-    BackgroundWorker --> WhatsApp
-    BackgroundWorker --> MSG91
+`ADMIN` and `SUPER_ADMIN` are treated as equivalent by the authorization middleware and the frontend router, so "Super Admin" below covers both.
+
+| Capability | Super Admin | Sales Head | Sales Executive | Buyer |
+| :--- | :-: | :-: | :-: | :-: |
+| Home dashboard route | `/admin/dashboard` | `/sales-head/dashboard` | `/executive/dashboard` | `/buyer/dashboard` |
+| Browse projects, use AI assistant | Yes | Yes | Yes | Yes |
+| Book site visits | Yes | Yes | Yes | Yes |
+| View leads | All | All | Assigned only | Own enquiries only |
+| Assign / reassign leads | Yes | Yes | No | No |
+| Delete leads | Yes | Yes | No | No |
+| Lead detail and notes | Yes | Yes | Assigned leads | No |
+| Manage visit slots (`/slots`) | Yes | Yes | No | No |
+| Edit project fact sheets (`/factsheets`) | Yes | Yes | No | No |
+| Analytics (`/analytics`) | Yes | Yes | Own scope | No |
+| Create staff accounts | Any role | Sales Executives only | No | No |
+| Manage organizations | Yes | No | No | No |
+| Read audit logs | Yes | No | No | No |
+| Update property booking status / allotment | Yes | Yes | No | No |
+| Create payment, view own receipts, download allotment letter | n/a | n/a | n/a | Yes (own records only) |
+| Start calls with leads | Yes | Yes | Assigned leads | Request a consultation |
+| Send SMS | Yes | Yes | Yes | No |
+
+Typical flow: a buyer enquires (via the AI assistant or a form) and a lead is created; a Sales Head or Admin assigns it to an executive; the executive follows up by chat, WhatsApp or video and schedules a site visit; the buyer books a unit and pays through Razorpay; the payment is verified, a receipt is issued and, once fully paid, the allotment letter is available.
+
+---
+
+## Project Structure
+
+```text
+PropAssist-AI/
+├── backend/
+│   ├── prisma/schema.prisma        # Prisma schema (PostgreSQL)
+│   ├── scripts/verify-supabase.js
+│   ├── src/
+│   │   ├── server.js               # Express app, route mounting, health check, Swagger
+│   │   ├── worker.js               # Background reminder worker (see Known Limitations)
+│   │   ├── routes/                 # One module per API area (auth, leads, slots, payments, ...)
+│   │   ├── services/               # Groq, AI, Razorpay, Socket.IO, PDF, WhatsApp, SMS, Supabase
+│   │   ├── middleware/             # auth.js (JWT, roles), validate.js (Zod)
+│   │   ├── db/                     # Prisma client, seed.js, check.js
+│   │   ├── docs/swagger.js         # OpenAPI document
+│   │   └── scripts/                # Seed and admin setup scripts
+│   ├── tests/                      # node:test suites (API, security/roles, integrations, collaboration)
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   │   ├── pages/                  # Landing, Login, role dashboards, leads, slots, chat, ...
+│   │   ├── components/             # layout/, common/ (chat, call, WhatsApp modals), 3D/scroll sections
+│   │   ├── context/AuthContext.jsx
+│   │   ├── api/client.js           # Axios instance with JWT interceptor
+│   │   └── utils/roleRoutes.js     # Role to dashboard mapping
+│   ├── public/assets/              # Project imagery and hero video
+│   └── vite.config.js              # Dev server on 5173 with /api proxy to :5000
+├── database/                       # schema.postgresql.prisma, supabase_schema.sql, RLS SQL, migrations/
+├── docs/                           # ARCHITECTURE.md, Postman collection and environment
+├── scripts/                        # setup.js, setup-super-admin.js
+├── deployment.md                   # Render deployment runbook
+└── package.json                    # Root convenience scripts
 ```
 
 ---
 
-## 4. Prerequisites
+## Installation and Local Setup
 
-Before installing the project, verify that your development machine has:
-- **Node.js**: v18.0.0 or higher (`node -v` recommended: `v20.x` or `v22.x`)
-- **npm**: v9.0.0 or higher (`npm -v`)
-- **Git**: Installed and available in PATH
-- **Supabase Account** (for cloud database deployment) or built-in zero-config SQLite for local offline development.
+### Prerequisites
 
----
+- Node.js 18 or newer (the setup script enforces this)
+- npm
+- Git
+- A **PostgreSQL** database. A free [Supabase](https://supabase.com) project works, or a local PostgreSQL server. `backend/prisma/schema.prisma` declares `provider = "postgresql"`.
 
-## 5. Clone and Installation
+### 1. Clone and install
 
-### Step 1: Clone the Repository
 ```bash
-git clone <repository-url>
-cd "PropAssist AI"
-```
+git clone https://github.com/sakibgitacc/PropAssist-AI.git
+cd PropAssist-AI
 
-### Step 2: Install Dependencies
-Install dependencies for both root, backend, and frontend:
-```bash
-# Install backend dependencies
 cd backend
 npm install
 
-# Install frontend dependencies
 cd ../frontend
 npm install
-
-# Return to root directory
-cd ..
 ```
 
----
-
-## 6. Supabase Setup (Step-by-Step)
-
-PropAssist AI provides full native support for **Supabase PostgreSQL** in production.
-
-### Step 1: Create Supabase Project
-1. Navigate to [https://supabase.com/](https://supabase.com/) and sign in.
-2. Click **New Project**.
-3. Set **Project Name**: `PropAssist AI`.
-4. Create a strong database password (e.g. `P@ssw0rdPropAssist2026!`). Note this password down securely.
-5. Choose Region: `ap-south-1 (Mumbai)` for optimal latency across Gujarat/India.
-6. Click **Create new project** and wait ~2 minutes for database provisioning.
-
-### Step 2: Retrieve Database Connection Credentials
-1. In the Supabase Dashboard, go to **Project Settings** (gear icon) → **Database**.
-2. Scroll to the **Connection string** section:
-   - Select **URI**.
-   - Select mode: **Transaction (Connection Pooling)** on port `6543`.
-   - Copy the URI string:
-     ```
-     postgresql://postgres.[YOUR-PROJECT-REF]:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true
-     ```
-   - For direct migration access (port `5432`), select **Session**:
-     ```
-     postgresql://postgres.[YOUR-PROJECT-REF]:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:5432/postgres
-     ```
-3. Under **API Settings**, locate:
-   - **Project URL**: `https://[YOUR-PROJECT-REF].supabase.co`
-   - **anon / public key**: Safe for browser clients.
-   - **service_role secret key**: Privileged server key. **Never expose this to frontend code.**
-
-### Step 3: Configure Environment
-Copy `backend/.env.example` to `backend/.env` and update the connection string:
-```bash
-cp backend/.env.example backend/.env
-```
-In `backend/.env`:
-```env
-DATABASE_URL="postgresql://postgres.[YOUR-PROJECT-REF]:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=require"
-DIRECT_URL="postgresql://postgres.[YOUR-PROJECT-REF]:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require"
-```
-*(Note: For immediate zero-config local evaluation, the default `DATABASE_URL="file:./dev.db"` runs out of the box with zero external dependencies).*
-
-### Step 4: Verify Database Connectivity
-Run the built-in latency and schema verification command:
-```bash
-npm run db:check
-```
-*Expected Output:*
-```
-==============================================
-🔍 PropAssist AI Database Connectivity Check
-==============================================
-✅ Database connection established in 12ms
-📊 Current Database Records:
-   - Users:              11
-   - Projects:           2
-   - Units/Inventory:    2
-   - Leads:              20
-   - Property Bookings:  2
-   - Payments:           3
-🎉 Database is healthy, schema verified, and fully operational!
-==============================================
-```
-
-### Step 5: Run Migrations and Seed
-```bash
-# Push schema definitions to database
-npm run db:migrate
-
-# Seed idempotent demo users, leads, and inventory
-npm run db:seed
-```
-
----
-
-## 7. Environment Variables Reference
-
-| Variable Name | Required | Default / Example Value | Description |
-| :--- | :---: | :--- | :--- |
-| `NODE_ENV` | Yes | `development` | Runtime environment (`development`, `production`, `test`). |
-| `PORT` | Yes | `5000` | Backend Express HTTP port. |
-| `DATABASE_URL` | Yes | `file:./dev.db` | Prisma datasource URL (SQLite local or Supabase PostgreSQL pooler). |
-| `DIRECT_URL` | Optional | `postgresql://...:5432/postgres` | Direct connection URL for PostgreSQL schema migrations. |
-| `JWT_SECRET` | Yes | `prop_assist_jwt_secret_2026` | Cryptographic secret for signing access tokens. |
-| `JWT_EXPIRES_IN` | Yes | `7d` | Access token lifespan. |
-| `GROQ_API_KEY` | Optional | `gsk_...` | Groq Cloud API key for LLaMA 3.3 multilingual LLM. |
-| `GROQ_MODEL` | Optional | `llama-3.3-70b-versatile` | Groq model identifier. |
-| `RAZORPAY_KEY_ID` | Optional | `rzp_test_...` | Razorpay Merchant Test/Live Key ID. |
-| `RAZORPAY_KEY_SECRET` | Optional | `...` | Razorpay Secret for HMAC-SHA256 signature verification. |
-| `RAZORPAY_WEBHOOK_SECRET` | Optional | `...` | Secret for validating incoming payment captured webhooks. |
-| `JITSI_DOMAIN` | Optional | `meet.jit.si` | Jitsi Meet domain (free hosted or self-hosted). |
-| `SMS_API_KEY` | Optional | `...` | MSG91 flow authentication key. |
-| `SMS_SENDER_ID` | Optional | `PROPST` | 6-character approved DLT sender header. |
-
----
-
-## 8. External API & Collaboration Setup Guide
-
-### A. Groq AI (LLM)
-- **Website**: [https://console.groq.com/](https://console.groq.com/)
-- **Setup**: Sign in → **API Keys** → **Create API Key** → Copy `gsk_...`.
-- Add to `.env`: `GROQ_API_KEY="gsk_..."`.
-- **Offline Fallback**: If the key is omitted, PropAssist AI automatically engages its contextual rule engine to answer pricing, inventory, and site-visit inquiries in English, Hindi, and Gujarati.
-
-### B. Razorpay Payment Gateway
-- **Website**: [https://razorpay.com/](https://razorpay.com/)
-- **Setup**: Sign up → Toggle **Test Mode** in top navigation → **Settings** → **API Keys** → **Generate Test Key**.
-- Add to `.env`: `RAZORPAY_KEY_ID="rzp_test_..."`, `RAZORPAY_KEY_SECRET="..."`.
-- **Webhook Configuration**: Settings → **Webhooks** → Add New: `https://your-domain.com/api/payments/webhook`, select event `payment.captured`.
-- **Test Mode Fallback**: If omitted, PropAssist AI activates a cryptographically valid test order simulator so role tests and bookings succeed out of the box.
-
-### C. WhatsApp Click-to-Chat (Official wa.me — Absolutely NO API)
-- **Official wa.me URL**: `https://wa.me/<number>?text=<encoded_text>`
-- **Zero API Requirements**:
-  - **NO** Meta Developer Account or Meta App.
-  - **NO** WhatsApp Business Cloud API or Access Tokens.
-  - **NO** Phone Number IDs or App Secrets.
-  - **NO** Webhook tokens or webhook URLs.
-  - **NO** Third-party paid aggregators (MSG91 WhatsApp, Twilio, or unofficial libraries).
-- **Dynamic Phone Number Validation**:
-  - Automatically cleans phone strings by removing spaces, parentheses, hyphens, and symbols (`\D`).
-  - Standard 10-digit Indian numbers (e.g. `9876543210`) are normalized to international country code `919876543210`.
-  - Leading zeros (e.g. `09876543210`) are stripped and prefixed with `91`.
-  - Validates minimum 10 digits and alerts user before opening if a phone number is invalid.
-- **Multilingual Prefilled Message Generation**:
-  - Supports one-click templates across **English**, **Hindi (हिन्दी)**, and **Gujarati (ગુજરાતી)**:
-    1. **Buyer Enquiry**:
-       - *EN*: "Hello, I am interested in your 2 BHK / 3 BHK property. Please share more details."
-       - *HI*: "नमस्ते, मुझे आपकी 2 BHK / 3 BHK प्रॉपर्टी में रुचि है। कृपया अधिक विवरण साझा करें।"
-       - *GU*: "નમસ્તે, મને તમારી 2 BHK / 3 BHK પ્રોપર્ટીમાં રસ છે. કૃપા કરીને વધુ વિગતો શેર કરો।"
-    2. **Site Visit Notification**:
-       - *EN*: "Hello, your site visit has been scheduled. Please check your PropAssist AI dashboard for details."
-       - *HI*: "नमस्ते, आपकी साइट विज़िट निर्धारित कर दी गई है। कृपया विवरण के लिए अपना PropAssist AI डैशबोर्ड देखें।"
-       - *GU*: "નમસ્તે, તમારી સાઇટ મુલાકાત શેડ્યૂલ કરવામાં આવી છે. કૃપા કરીને વિગતો માટે તમારું PropAssist AI ડેશબોર્ડ તપાસો।"
-    3. **Executive Follow-up**:
-       - *EN*: "Hello, I am contacting you regarding your property enquiry. Please let me know a convenient time to discuss."
-       - *HI*: "नमस्ते, मैं आपकी प्रॉपर्टी पूछताछ के संबंध में आपसे संपर्क कर रहा हूं। कृपया चर्चा के लिए सुविधाजनक समय बताएं।"
-       - *GU*: "નમસ્તે, હું તમારી પ્રોપર્ટી પૂછપરછ અંગે તમારો સંપર્ક કરી રહ્યો છું. કૃપા કરીને ચર્ચા માટે અનુકૂળ સમય જણાવો।"
-- **Mobile & Desktop Compatibility**:
-  - Mobile devices automatically launch the native **WhatsApp mobile application**.
-  - Desktop browsers seamlessly launch **WhatsApp Web** (`web.whatsapp.com`) in a new tab.
-  - Users have full capability to edit the message before manual sending.
-- **Strict Compliance & Activity Logging**:
-  - Under Indian DPDP guidelines, automated spam is forbidden. Opening a WhatsApp link never implies automatic dispatch.
-  - Activities are recorded in `CommunicationLog` and `AuditLog` strictly under the status `WHATSAPP_LINK_OPENED`. No fake delivery or read statuses are generated.
-
-### D. Free Jitsi Video Calling Integration
-- **Free Hosted Provider**: Uses `meet.jit.si` by default with zero configuration or cost.
-- **Jitsi IFrame API**: Embedded video calling via official Jitsi Meet External API with camera and microphone controls.
-- **Lifecycle & History**:
-  - Homebuyer requests video consultation (`POST /api/calls/request`) with status `REQUESTED`.
-  - Assigned Sales Executive reviews, accepts, and schedules consultation (`POST /api/calls/:id/accept`) with status `SCHEDULED`.
-  - Both join the consultation via room URL `/call/:invitationToken`.
-  - Updates call status to `InProgress` and calculates total session duration upon completion (`Completed`).
-- **Participant Verification & Privacy**:
-  - Strict backend verification on `GET /api/calls/session/:token`: only the authorized buyer and currently assigned executive (or admin) can join.
-  - Unauthorized participants receive HTTP 403 Forbidden.
-  - No automatic recording and zero paid video SDK dependencies.
-- **Self-Hosting Option**:
-  - To self-host on a private server (e.g. Docker Jitsi Meet on Ubuntu), deploy Jitsi on your own domain and update `.env`:
-    ```bash
-    JITSI_DOMAIN="meet.yourrealestatefirm.com"
-    ```
-
-### E. In-App Real-Time Chat (Socket.IO)
-- **Engine**: Real-time WebSocket communication backed by Socket.IO with JWT authorization handshake.
-- **Features**:
-  - Homebuyer and assigned executive exchange instant text messages directly inside PropAssist AI.
-  - Complete conversation history persisted in the database (`Message` model).
-  - Accurate timestamps, unread count badges, and read receipts (`isRead`, `readAt`).
-  - Real-time typing indicators with debounce controls (`user_typing`).
-  - Role-based authorization: Buyers only access their own conversation; Executives only access currently assigned leads.
-
-### F. MSG91 Transactional SMS
-- **Website**: [https://msg91.com/](https://msg91.com/)
-- **Setup**: Complete DLT registration → Obtain Auth Key from dashboard → Configure sender ID `PROPST`.
-- Add to `.env`: `SMS_API_KEY`, `SMS_SENDER_ID`.
-
------
-
-## 9. Database Management Commands
+### 2. Configure the backend
 
 ```bash
-# Verify database connection and view table row counts
-npm run db:check
-
-# Generate Prisma Client models
-npm run db:generate
-
-# Synchronize database schema without destroying data
-npm run db:migrate
-
-# Idempotently seed all 4 demo roles, projects, inventory, and leads
-npm run db:seed
+cd ../backend
+cp .env.example .env
 ```
 
----
+Edit `backend/.env`:
 
-## 10. How to Run the Backend
+- Set `DATABASE_URL` and `DIRECT_URL` to your PostgreSQL connection strings.
+- Set `JWT_SECRET` to a long random value. Generate one with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
+- Add `GROQ_API_KEY`, `RAZORPAY_*` and Supabase values only if you want those integrations; the app runs without them.
+
+> The `DATABASE_URL="file:./dev.db"` SQLite default in `.env.example` does not match the current Prisma schema (PostgreSQL). Use a PostgreSQL URL.
+
+### 3. Create tables and seed demo data
 
 ```bash
-# Start backend in development mode
-npm run dev:backend
+npm run db:generate     # prisma generate
+npm run db:migrate      # prisma db push
+npm run db:seed         # idempotent demo users, projects, units
+npm run db:check        # optional connectivity check
+```
 
-# Or directly from backend folder:
+The repository also provides a one-command alternative from the root: `npm run setup`.
+
+### 4. Run the application
+
+```bash
+# Terminal 1: API on http://localhost:5000
 cd backend
-npm start
-```
-The backend starts on `http://localhost:5000`:
-- **Health Endpoint**: `http://localhost:5000/api/health`
-- **Swagger Documentation**: `http://localhost:5000/api/docs`
+npm run dev
 
----
-
-## 11. How to Run the Frontend
-
-```bash
-# From workspace root:
-npm run dev:frontend
-
-# Or directly from frontend folder:
+# Terminal 2: frontend on http://localhost:5173
 cd frontend
 npm run dev
 ```
-The frontend Vite server runs on `http://localhost:5173`.
+
+The Vite dev server proxies `/api` to `http://localhost:5000`, so no frontend `.env` is needed locally.
+
+Other scripts (all verified in the `package.json` files):
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev:watch` (backend) | Start the API with Node's `--watch` |
+| `npm run worker` (backend) | Start the background worker (see [Known Limitations](#known-limitations)) |
+| `npm run setup:admin` (backend) | Create the first Super Admin |
+| `npm run seed:all` (backend) | Run the extended seed script |
+| `npm run build` (frontend) | Production build into `frontend/dist` |
+
+Local URLs: API health check at `http://localhost:5000/api/health`, Swagger UI at `http://localhost:5000/api/docs`.
 
 ---
 
-## 12. Run Background Reminder Worker
+## Environment Variables
 
-PropAssist AI includes an autonomous worker that monitors upcoming site visits every 60 seconds and dispatches 24-hour and 2-hour reminders via WhatsApp and SMS:
+Backend variables read by the source code (`backend/.env`):
 
-```bash
-# Start the background worker:
-npm run worker
-
-# Output:
-# ==============================================
-# 🤖 PropAssist AI Background Worker Started
-# 🕒 Polling interval: 60s
-# 📬 Active Tasks: Site Visit 24h/2h Reminders, SMS/WhatsApp queues
-# ==============================================
-```
-
----
-
-## 13. API Documentation (Swagger & Health)
-
-- **Interactive Swagger UI**: [http://localhost:5000/api/docs](http://localhost:5000/api/docs)
-- **Live System Health Check**: [http://localhost:5000/api/health](http://localhost:5000/api/health)
-
-- **Live System Health Check**: [http://localhost:5000/api/health](http://localhost:5000/api/health)
-
----
-
-## 14. Real User Management & Supabase Authentication
-
-PropAssist AI operates on **100% genuine user accounts and database records**. There are **no hardcoded credentials, no shared demo passwords, and no fake business data** in production.
-
-### Authentication & Security Architecture
-- **Supabase Auth Integration**: User identity and password hashing are handled via Supabase Auth (`@supabase/supabase-js`). Passwords are never stored in plain text.
-- **PostgreSQL Database Profiles**: User profiles, roles, and enterprise permissions are stored in PostgreSQL/Prisma linked by `supabaseId`.
-- **Row Level Security (RLS)**: Comprehensive PostgreSQL RLS policies in `database/rls_policies.sql` enforce tenant isolation, executive assignment scope, and buyer data privacy at the database engine level.
-- **Server-Enforced Roles**: Roles (`SUPER_ADMIN`, `SALES_HEAD`, `SALES_EXECUTIVE`, `BUYER`) are strictly loaded from the authenticated database session; client-supplied role tampering is permanently rejected.
-
-### Account Provisioning Workflows
-
-#### 1. First Super Admin Setup (One-Time Initialization)
-To establish the initial Super Admin on a clean deployment, run the secure one-time CLI setup:
-```bash
-npm run setup:admin <email> <password> [fullName] [phone]
-```
-*Example:*
-```bash
-npm run setup:admin superadmin@propassist.ai "SecureAdmin2026!#" "Principal Admin" "+919825000001"
-```
-> [!IMPORTANT]
-> This command is **permanently disabled** once the first Super Admin exists in the database. Any subsequent invocation returns `HTTP 403 Forbidden`.
-
-#### 2. Buyer Self-Registration
-Prospective homebuyers register through the public registration interface:
-- **Web Interface**: Navigate to [http://localhost:5173/login?mode=register](http://localhost:5173/login?mode=register).
-- **API Endpoint**: `POST /api/auth/register`
-- **Security Guard**: Public registration is strictly locked to the `BUYER` role. Any attempt to pass administrative or staff roles is rejected with `HTTP 403 Forbidden`.
-
-#### 3. Internal Staff Provisioning
-Internal sales personnel (`SALES_HEAD`, `SALES_EXECUTIVE`) can **only** be created by an authenticated `SUPER_ADMIN` or `SALES_HEAD`:
-- **Admin Dashboard**: Under `/admin/dashboard` → **Users Management** → **Add Staff Member**.
-- **API Endpoint**: `POST /api/auth/create-staff` (Requires `Bearer` token with Admin/Sales Head privileges).
-
----
-
-## 15. Role-Wise Testing Manual (Using Real Accounts)
-
-### TEST 1 — SUPER ADMIN SETUP & VALIDATION
-1. Run `npm run setup:admin admin@myrealty.com "Secure#Admin2026" "Executive Admin"`.
-2. Open `http://localhost:5173/login`.
-3. Sign in with `admin@myrealty.com` and password `Secure#Admin2026`.
-4. Verify immediate redirect to `/admin/dashboard`.
-5. Open **Users Management** → Add a new `SALES_HEAD` account (`head@myrealty.com`) and a `SALES_EXECUTIVE` account (`exec@myrealty.com`).
-6. Attempt to run `npm run setup:admin` again → Verify it fails with **`HTTP 403: Initial Super Admin setup has already been completed`**.
-
-### TEST 2 — SALES HEAD WORKFLOW
-1. Sign in as `head@myrealty.com`.
-2. Verify redirect to `/sales-head/dashboard`.
-3. Open **All Organization Leads** → Observe organization-wide live lead pipeline from database.
-4. Assign unassigned leads to `exec@myrealty.com`.
-5. Open **Property Bookings & Allotments** → Review pending allotment approvals.
-
-### TEST 3 — SALES EXECUTIVE ISOLATION
-1. Sign in as `exec@myrealty.com`.
-2. Verify redirect to `/executive/dashboard`.
-3. Open **My Assigned Leads** → Confirm that ONLY leads assigned to this executive appear.
-4. Attempt to query or modify an unassigned lead or another executive's lead → Verify access is denied with **`HTTP 403 Forbidden`**.
-5. Engage in live call or schedule a visit slot.
-
-### TEST 4 — BUYER REGISTRATION & PORTAL
-1. Open `http://localhost:5173/login?mode=register`.
-2. Register a new buyer (e.g. `buyer@gmail.com`).
-3. Verify automatic login and redirect to `/buyer/dashboard`.
-4. Verify that internal staff controls (Staff Provisioning, Executive KPIs, Lead Reassignments) are completely inaccessible.
-5. In **AI Consultant**, ask questions about Ahmedabad properties (The Grand Orchid / Serene Meadows).
-6. Complete a token booking and download the cryptographically verified receipt.
-
-### TEST 5 — BUYER STRICT PRIVACY & ANTI-IDOR VALIDATION
-1. Log in as Buyer A.
-2. Attempt to pass Buyer B's ID in query parameters:
-   ```bash
-   curl -H "Authorization: Bearer <BUYER_A_JWT>" http://localhost:5000/api/payments?buyerId=<BUYER_B_ID>
-   ```
-3. **Result**: Response returns strictly Buyer A's records. Query parameter overrides are ignored.
-4. Attempt to download Buyer B's receipt directly:
-   ```bash
-   curl -H "Authorization: Bearer <BUYER_A_JWT>" http://localhost:5000/api/payments/<BUYER_B_PAYMENT_ID>/receipt
-   ```
-5. **Result**: Server returns **`HTTP 403 Forbidden: You do not own this payment record`**.
-
-### TEST 6 — REAL TIME REASSIGNMENT REVOCATION
-1. Executive A views their assigned lead `GET /api/leads/<LEAD_ID>`.
-2. Sales Head reassigns the lead to Executive B.
-3. Executive A immediately re-queries the same lead.
-4. **Result**: Access is immediately revoked with **`HTTP 403 Forbidden: You are not assigned to this lead`**.
-
----
-
-## 16. Postman Testing Guide
-
-The complete Postman suite is provided in the repository:
-- **Collection**: `docs/PropAssist_AI_Backend.postman_collection.json`
-- **Environment**: `docs/PropAssist_AI_Local.postman_environment.json`
-
-### Import & Run
-1. Open Postman → Click **Import** → Select both JSON files.
-2. Choose **PropAssist AI Local Environment** in the environment selector.
-3. Open the **2. Authentication** folder and execute **Login - Super Admin**, **Login - Sales Head**, **Login - Sales Executive A**, or **Login - Buyer A**.
-4. Test scripts automatically capture the JWT token and populate `{{authToken}}` globally across all subsequent requests.
-
----
-
-## 17. Automated Security and Role Testing
-
-Execute the automated end-to-end test suites:
-
-```bash
-# Run all automated tests (Integration + Role Isolation)
-npm run test
-
-# Run strict role isolation & security tests only
-npm run test:roles
-
-# Run REST API integration tests only
-npm run test:integration
-```
-*Verification*: All 28 automated test specifications pass with 0 failures:
-- ✅ Buyer A cannot access Buyer B's records (Profile, Leads, Chats, Bookings, Payments, Receipts, Allotments)
-- ✅ Forged client-supplied buyer IDs are ignored
-- ✅ Executive A cannot view, modify, or call Executive B's leads
-- ✅ Lead reassignment immediately revokes prior executive access
-- ✅ Atomic double-booking prevention locks concurrent attempts
-- ✅ Cryptographic HMAC-SHA256 signature verification blocks forged payments
-
----
-
-## 18. Troubleshooting & Common Questions
-
-| Problem | Root Cause | Solution |
+| Variable | Required | Description |
 | :--- | :--- | :--- |
-| **`Database connection failed`** | Incorrect password or region in `DATABASE_URL`. | Verify credentials in Supabase Dashboard → Database → Connection String. Run `npm run db:check`. |
-| **`Prisma migration error`** | Active connection lock or schema drift. | Run `npm run db:migrate` or `npx prisma db push --force-reset` on local dev. |
-| **`Port 5000 already in use`** | Another node process is holding port 5000. | On Windows: `netstat -ano \| findstr :5000` followed by `taskkill /PID <PID> /F`. |
-| **`CORS error in browser`** | Frontend origin port mismatch. | `server.js` enables wildcard CORS `origin: '*'`. Ensure backend is running on port 5000. |
-| **`Groq API rate limit or error`** | Missing or expired Groq key. | PropAssist AI automatically falls back to its offline multilingual NLP rules engine. Add a fresh key at `console.groq.com`. |
-| **`Razorpay signature mismatch`** | Test payment forged without HMAC verification. | Ensure `RAZORPAY_KEY_SECRET` matches your dashboard or test credentials. |
+| `DATABASE_URL` | Yes | PostgreSQL connection string. For Supabase use the pooled connection (port 6543, `pgbouncer=true`). |
+| `DIRECT_URL` | Yes for Prisma CLI | Direct PostgreSQL connection (port 5432) used for schema push. |
+| `JWT_SECRET` | Yes in production | Signs access tokens. The code falls back to a built-in default if unset, so always set your own. |
+| `JWT_EXPIRES_IN` | No | Token lifetime, default `7d`. |
+| `PORT` | No | API port, default `5000`. |
+| `NODE_ENV` | No | `development`, `production` or `test`. |
+| `FRONTEND_URL` | No | Frontend origin. |
+| `GROQ_API_KEY` | No | Enables the Groq LLM. Without it the local fallback engine answers. |
+| `GROQ_MODEL` | No | Default `llama-3.3-70b-versatile`. |
+| `RAZORPAY_KEY_ID` | No | Razorpay key ID. Without keys, a test simulator is used. |
+| `RAZORPAY_KEY_SECRET` | With Razorpay | Used for payment signature verification. |
+| `RAZORPAY_WEBHOOK_SECRET` | With webhooks | Used to verify webhook signatures. |
+| `SUPABASE_URL` | No | Enables Supabase Auth and Storage integration. |
+| `SUPABASE_ANON_KEY` | With Supabase | Public client key. |
+| `SUPABASE_SERVICE_ROLE_KEY` | With Supabase | Server-only secret. Never expose it to the browser. |
+| `JITSI_DOMAIN` | No | Default `meet.jit.si`. |
+| `SMS_API_KEY`, `SMS_SENDER_ID`, `SMS_DLT_TE_ID` | No | SMS gateway settings. |
+| `INITIAL_SETUP_SECRET`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD`, `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_PHONE` | No | Used by the first Super Admin setup flow. |
+
+Frontend (set in the hosting dashboard for production builds):
+
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `VITE_API_URL` | Production only | Backend base URL. `/api` is appended automatically if missing. |
+
+`.env.example` also lists `BACKEND_URL`, `JWT_REFRESH_SECRET` and `JWT_ACCESS_EXPIRES_IN`; the current source does not read these.
+
+Never commit `.env` files. They are listed in `.gitignore`.
 
 ---
 
-## 19. Production Deployment Guidelines
+## API Documentation
 
-1. **Database Migration**:
-   In your production deployment pipeline (e.g. Render, Railway, AWS ECS), set `DATABASE_URL` to the Supabase Transaction Pooler URL (Port 6543) and `DIRECT_URL` to the Session URL (Port 5432). Run `npm run db:migrate`.
-2. **Environment Variables**:
-   Inject production secrets (`JWT_SECRET`, `GROQ_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`) through your hosting provider's secret manager. Note that WhatsApp Click-to-Chat and Jitsi Meet operate with zero third-party API tokens or telephony secrets.
-3. **Frontend API URL**:
-   Ensure `frontend/.env.production` defines `VITE_API_URL="https://api.yourdomain.com"`.
-4. **Background Worker Daemon**:
-   Run `npm run worker` as a resilient managed background service (e.g., using `PM2`: `pm2 start src/worker.js --name propassist-worker`).
+Interactive documentation is served by the backend at **`/api/docs`** (Swagger UI), and a Postman collection with a local environment is in [`docs/`](docs/). Health check: `GET /api/health`.
+
+**Authentication:** send `Authorization: Bearer <jwt>` on protected routes. Obtain a token from `POST /api/auth/login` or `/api/auth/register`.
+
+**Responses:** JSON with `success` (boolean). Failures return `{ "success": false, "error": "..." }`; validation failures add `details: [{ field, message }]`. Status codes used include 400, 401 (no token), 403 (invalid token or insufficient role/ownership), 404, 409 (conflicts such as duplicate leads or full slots) and 500.
+
+Paths below are relative to `/api`. "Auth" means a valid JWT is required; roles are listed where restricted.
+
+### Authentication
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| POST | `/auth/login` | Public |
+| POST | `/auth/register` | Public (buyer only) |
+| POST | `/auth/forgot-password` | Public |
+| POST | `/auth/first-super-admin` | Public until an admin exists |
+| POST | `/auth/create-staff` | Admin, Sales Head |
+| GET | `/auth/me` | Auth |
+| GET | `/auth/executives` | Auth |
+| GET | `/auth/users` | Admin, Sales Head |
+| GET, PUT | `/users/profile` | Auth |
+| GET | `/users/buyers` | Staff |
+| GET, POST | `/users` | Admin, Sales Head |
+
+### Properties
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| GET | `/projects`, `/projects/:id` | Public |
+| PUT | `/projects/:id/factsheet` | Admin, Sales Head |
+
+### Leads and follow-ups
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| GET | `/leads`, `/leads/:id` | Auth (scoped by role) |
+| POST | `/leads` | Public (enquiry) |
+| PATCH, PUT | `/leads/:id` | Auth (executives: own leads) |
+| POST | `/leads/:id/assign` | Admin, Sales Head |
+| POST | `/leads/:id/notes` | Auth |
+| DELETE | `/leads/:id` | Admin, Sales Head |
+| GET, POST | `/follow-ups` | Auth |
+| GET | `/follow-ups/stats` | Auth |
+| PATCH, DELETE | `/follow-ups/:id` | Auth |
+
+### Site visits
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| GET | `/slots` | Public |
+| POST | `/slots` | Admin, Sales Head |
+| PATCH | `/slots/:id/toggle` | Admin, Sales Head |
+| POST | `/slots/book` (alias `/slots/bookings`, `/bookings`) | Public |
+| GET | `/slots/bookings`, `/slots/bookings/:id` (alias `GET /bookings`) | Auth |
+| PATCH | `/slots/bookings/:id/cancel`, `/slots/bookings/:id/reschedule` | Auth |
+| GET | `/reminders` | Auth |
+| POST | `/reminders/process` | Auth (simulated dispatch) |
+
+### Booking
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| POST, GET | `/property-bookings` | Auth |
+| PATCH | `/property-bookings/:id/status` | Admin, Sales Head |
+| GET | `/property-bookings/:id/allotment-letter` | Auth (buyers: own records only) |
+
+### Payments
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| POST | `/payments/order` | Auth |
+| POST | `/payments/verify` | Auth |
+| GET | `/payments` | Auth |
+| GET | `/payments/:id/receipt` | Auth (buyers: own records only) |
+| POST | `/payments/webhook` | Razorpay (signature verified) |
+
+### AI assistant
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| POST | `/ai/chat` | Optional auth |
+| GET | `/ai/active` | Optional auth |
+| GET | `/ai/conversations`, `/ai/conversations/:id` | Auth |
+| POST | `/ai/handoff` | Public |
+
+### Chat
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| GET | `/chat/conversations` | Auth |
+| POST | `/chat/conversations/initiate` | Auth |
+| GET, POST | `/chat/conversations/:id/messages` | Auth (participants only) |
+| POST | `/chat/conversations/:id/read` | Auth |
+
+Real-time events (Socket.IO): `join_conversation`, `leave_conversation`, `send_message`, `typing`, `mark_read`, and `webrtc_call_user` / `webrtc_answer_call` / `webrtc_ice_candidate` / `webrtc_end_call` for audio-call signalling.
+
+### Communication and calls
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| GET | `/whatsapp/templates` | Public |
+| POST | `/whatsapp/link` | Auth |
+| POST | `/sms/send` | Staff |
+| GET | `/communications` | Auth |
+| POST | `/calls/create` (alias `/calls/start`) | Staff |
+| POST | `/calls/request` | Auth |
+| POST | `/calls/:id/accept` | Staff |
+| POST | `/calls/:id/cancel` | Auth |
+| POST | `/calls/:id/status` | Currently unauthenticated |
+| GET | `/calls/session/:token`, `/calls/history` | Auth / optional auth |
+
+### Admin, analytics and integrations
+
+| Method | Path | Access |
+| :--- | :--- | :--- |
+| GET, POST | `/organizations` | Admin |
+| PUT | `/organizations/:id` | Admin |
+| PATCH | `/organizations/:id/status` | Admin |
+| GET | `/audit-logs` | Admin |
+| GET | `/analytics/dashboard`, `/analytics/charts` | Auth (no role restriction in the API; executives are scoped to their own data) |
+| GET | `/integrations/status` | Currently unauthenticated; returns masked keys only |
+| POST | `/integrations/test/:id` | Currently unauthenticated |
 
 ---
 
-## 21. Automatic API Configuration & Complete Supabase Integration Guide
+## Testing and Quality Assurance
 
-PropAssist AI operates on **strictly 7 core integrations** with zero paid telephony or Meta Cloud APIs.
+The backend uses Node's built-in test runner (`node:test`) with four suites in `backend/tests/`:
 
-### The 7 Core Integrations
+| Suite | Focus |
+| :--- | :--- |
+| `api.test.js` | Health, sessions, projects, lead creation and duplicate detection, assignment, AI chat and handoff, slot booking and overbooking, call tokens, analytics |
+| `security-roles.test.js` | Role isolation between buyers and between executives, forged query parameters, receipt and allotment-letter access, lead reassignment revoking access, invalid payment signatures, unverified payments, concurrent unit booking, SMS authorization, first-admin lock, buyer-only registration |
+| `integrations-and-supabase.test.js` | Integration status endpoint, secret masking, handshake tests for Supabase, WhatsApp, Jitsi, WebRTC, Socket.IO, Groq and Razorpay |
+| `whatsapp-and-collaboration.test.js` | WhatsApp formatting and multilingual templates, consultation request and accept flow, call-session authorization, in-app chat (initiate, send, unread counts, mark read, access control) |
 
-| # | Integration | Category | Official Portal | Environment Variable | Setup Instructions |
-| :- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Supabase** | PostgreSQL DB & Auth & Storage | [supabase.com/dashboard](https://supabase.com/dashboard) | `DATABASE_URL`, `DIRECT_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Create project → Copy Database Pooler URI (port 6543) & Direct URI (port 5432) → Copy Project URL & Service Role Key from Project Settings > API. |
-| **2** | **Groq Cloud AI** | Multilingual LLM (Llama 3.3 70B) | [console.groq.com/keys](https://console.groq.com/keys) | `GROQ_API_KEY`, `GROQ_MODEL` | Sign in → Click **API Keys** → **Create API Key** → Paste key starting with `gsk_`. (Built-in rule-based NLP activates automatically if omitted). |
-| **3** | **Razorpay** | Payment Gateway & Escrow | [dashboard.razorpay.com](https://dashboard.razorpay.com/#/access/api-keys) | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Switch to Test Mode → Settings > API Keys → Generate Key ID & Secret (`rzp_test_...`). (Test simulator activates if omitted). |
-| **4** | **Jitsi Meet** | Video Consultations | [meet.jit.si](https://meet.jit.si) | `JITSI_DOMAIN=meet.jit.si` | Zero signup or paid calling SDKs required. Uses free public or self-hosted Jitsi instance via IFrame API. |
-| **5** | **WebRTC** | P2P In-App Audio Calling | [webrtc.org](https://webrtc.org) | Built-in standard | Browser-to-browser direct voice calls via Socket.IO signaling. Public Google STUN (`stun:stun.l.google.com:19302`) is built in with zero telecom bills. |
-| **6** | **Socket.IO** | Real-Time Messaging & Events | [socket.io](https://socket.io) | Built-in engine | Runs directly on the Express HTTP server. Handles real-time chat, unread notifications, typing indicators & WebRTC signaling. |
-| **7** | **WhatsApp Click-to-Chat** | Customer Deep Links | [faq.whatsapp.com](https://faq.whatsapp.com/591339899867296) | Zero API keys required | Official `https://wa.me/` standard with validated Indian mobile numbers and prefilled multilingual templates (English, Hindi, Gujarati). |
+**Running the tests**
 
----
+The tests are integration tests that use the real Prisma client and the database from `backend/.env`. Use a disposable database, never production.
 
-### Supabase PostgreSQL Setup & Migration Workflow
+```bash
+cd backend
+npm run db:migrate && npm run db:seed   # prepare the schema and seed users
+npm test                                # all suites, run serially
+npm run test:integration                # api.test.js only
+npm run test:roles                      # security-roles.test.js only
+```
 
-To connect your Supabase PostgreSQL database to PropAssist AI:
+**Test results:** *[EDIT: paste your own verified pass/fail counts and date after running `npm test`.]*
 
-1. **Run the Complete Schema in Supabase**:
-   Open your [Supabase SQL Editor](https://supabase.com/dashboard/project/_/sql) and run:
-   - `database/supabase_schema.sql` (Creates all 20 tables, relations, constraints, performance indexes, and storage buckets).
-   - `database/rls_policies.sql` (Enforces Row-Level Security across all application tables).
-
-2. **Configure Credentials in `backend/.env`**:
-   ```env
-   DATABASE_URL="postgresql://postgres.[YOUR-PROJECT-REF]:[YOUR-PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres?pgbouncer=true"
-   DIRECT_URL="postgresql://postgres.[YOUR-PROJECT-REF]:[YOUR-PASSWORD]@aws-0-[REGION].pooler.supabase.com:5432/postgres"
-   SUPABASE_URL="https://[YOUR-PROJECT-REF].supabase.co"
-   SUPABASE_ANON_KEY="your-anon-publishable-key"
-   SUPABASE_SERVICE_ROLE_KEY="your-service-role-secret-key"
-   ```
-
-3. **Verify Connection & Health**:
-   ```powershell
-   npm --prefix backend run db:supabase:verify
-   ```
-
-4. **Synchronize Prisma Models (if needed)**:
-   ```powershell
-   npm --prefix backend run db:supabase:push
-   ```
+Manual API testing can use the Postman collection in `docs/PropAssist_AI_Backend.postman_collection.json` with `docs/PropAssist_AI_Local.postman_environment.json`. The frontend has no automated test suite.
 
 ---
 
-### Super Admin API Configuration Dashboard
+## Deployment
 
-Super Admins can monitor, inspect, and test all 7 integrations directly from the web interface:
-- Navigate to: **Super Admin Dashboard** → **API Integrations & Keys (7)** (`/admin?tab=integrations`).
-- **Live Status Badges**: Shows whether each integration is `Connected`, `Setup Ready`, or `Active`.
-- **Masked Keys**: Sensitive tokens and secrets are cryptographically masked (`gsk_****`, `rzp_****`, `https://****.supabase.co`).
-- **Safe Handshake Test**: Click **Test Connection** next to any integration to perform an immediate latency and handshake check (`POST /api/integrations/test/:id`).
+Documented in [`deployment.md`](deployment.md). The architecture is two Render services plus a managed database.
 
+| Component | Hosting | Configuration |
+| :--- | :--- | :--- |
+| Frontend | Render Static Site, live at [propassist-frontend.onrender.com](https://propassist-frontend.onrender.com) | Root `frontend`, build `npm install && npm run build`, publish `dist`, SPA rewrite `/*` to `/index.html`, env `VITE_API_URL` |
+| Backend | Render Web Service | Root `backend`, build `npm install && npx prisma generate`, start `npm start` |
+| Database | Supabase PostgreSQL | Pooled `DATABASE_URL` (port 6543) for runtime, `DIRECT_URL` (port 5432) for schema pushes |
+| Background worker | Not deployed | See [Known Limitations](#known-limitations) |
 
-- [x] **No Frontend ID Trust**: All user identities are derived exclusively from cryptographically verified JWT tokens on the server.
-- [x] **Strict Buyer Privacy**: Buyer A is prevented from querying, reading, or downloading documents belonging to Buyer B.
-- [x] **Executive Operational Boundary**: Sales Executives are restricted exclusively to their active assignments. Reassignment revokes prior access immediately.
-- [x] **Atomic Concurrency Protection**: Transactions protect inventory units and site visit slots from simultaneous reservation collisions.
-- [x] **Immutable Audit Logs**: All sensitive actions (lead assignments, payments, bookings, status updates) are committed to `AuditLog`.
-- [x] **Digital Document Watermarking**: All receipts and allotment letters contain verification reference numbers and digital integrity signatures.
+**Production checklist**
+
+- Set `NODE_ENV=production`, a strong unique `JWT_SECRET`, and all provider secrets in the Render dashboard, not in the repository.
+- Set `VITE_API_URL` on the frontend to the backend URL.
+- The backend currently allows all origins (`cors({ origin: '*' })`). Restrict this to the frontend origin for production hardening.
+- Apply `database/rls_policies.sql` in Supabase if you rely on Row Level Security.
+
+<!-- EDIT: add the backend URL here once you have confirmed it is live, e.g. API docs at <backend-url>/api/docs. -->
 
 ---
 
-*PropAssist AI — Engineered with Precision for Residential Developers.*
+## AI-Assisted Development Experience (Code0)
+
+This table is a template. Replace every `[EDIT]` cell with what you actually did using Code0 and how you checked it. Delete rows that do not apply (3 to 5 genuine entries are expected).
+
+| Development Activity | How Code0 Assisted | Independent Verification | Final Outcome |
+| :--- | :--- | :--- | :--- |
+| React component development: *[EDIT: e.g. a specific page or modal]* | *[EDIT: prompt used, what Code0 produced]* | *[EDIT: how you reviewed it, browser testing, code review]* | *[EDIT: what shipped, what you changed]* |
+| REST API implementation: *[EDIT: e.g. a specific route]* | *[EDIT]* | *[EDIT: e.g. Postman request, automated test name]* | *[EDIT]* |
+| Database integration: *[EDIT: e.g. Prisma model or query]* | *[EDIT]* | *[EDIT: e.g. schema push, query output]* | *[EDIT]* |
+| Debugging and error handling: *[EDIT: the bug and its symptom]* | *[EDIT]* | *[EDIT: how you reproduced and confirmed the fix]* | *[EDIT]* |
+| Refactoring and testing: *[EDIT]* | *[EDIT]* | *[EDIT: test run before and after]* | *[EDIT]* |
+
+---
+
+## Challenges and Solutions
+
+| Challenge | Solution implemented in the code |
+| :--- | :--- |
+| Keeping buyer and executive data isolated | Every lead, chat, call, receipt and allotment route scopes queries by the authenticated user's role and ownership. Reassigning a lead immediately removes the previous executive's access. Automated tests cover cross-buyer, cross-executive and query-parameter forgery cases. |
+| Privilege escalation through registration | Public registration ignores any submitted role and always creates a buyer; Sales Heads can only provision Sales Executives; first-admin setup locks once an admin exists. |
+| Concurrent site visit bookings | Booking and rescheduling use Prisma interactive transactions that re-read the slot and enforce capacity before incrementing `bookedCount`. |
+| Double-booking a unit | `PropertyBooking.unitId` is unique and unit status moves `Available` to `Booked` to `Allotted`; a test covers simultaneous attempts. |
+| Trusting payment results from the browser | The server recomputes the Razorpay HMAC-SHA256 signature with a timing-safe comparison, rejects mismatches with HTTP 400, uses a unique idempotency key per payment, and only issues receipts for verified payments. Webhooks are signature-checked. |
+| Database connection exhaustion | Runtime queries use Supabase's PgBouncer pooled URL with `connection_limit=10` appended; migrations use the direct URL. |
+| Reliable AI answers | The assistant is grounded in stored fact sheets with a guardrail prompt, and a local rule-based fallback keeps it working without an API key. |
+| Real-time chat authorization | Socket.IO `join_conversation` and `send_message` re-check that the connected user belongs to the conversation before joining or posting. |
+| Consistent API errors | Zod validation returns structured `details`; a 404 handler and a central error handler return uniform JSON. |
+
+---
+
+## Known Limitations
+
+Stated plainly so the README matches the code:
+
+- **Background worker:** `backend/src/worker.js` queries `prisma.siteVisitBooking`, which is not a model in the current schema (the model is `Booking`). The worker needs to be updated before it can run. Reminder dispatch through `POST /api/reminders/process` is simulated.
+- **Lead allocation is manual.** Sales Heads and Admins assign leads. New enquiries without an explicit executive are routed to a default executive found by name. There is no automatic round-robin allocator.
+- **SQLite local mode** mentioned in `.env.example` is not supported by the current PostgreSQL Prisma schema.
+- **CORS** allows all origins.
+- **Unauthenticated or loosely restricted endpoints:** `/api/integrations/status`, `/api/integrations/test/:id` and `/api/calls/:id/status` have no authentication, and `/api/analytics/*` accepts any authenticated role (the frontend only exposes analytics to staff).
+- **Built-in demo accounts:** `backend/src/routes/auth.routes.js` contains a `BUILTIN_ACCOUNTS` map that auto-provisions demo users with fixed passwords on login. Remove or gate this before real production use.
+- **Frontend tests:** none.
+
+---
+
+## Future Enhancements
+
+These are not implemented today.
+
+- Automatic lead allocation (round-robin or workload-based) with configurable rules.
+- Repair and deploy the reminder worker, and send reminders through a real WhatsApp Business or SMS provider.
+- Restrict CORS to known origins, authenticate the integration and call-status endpoints, add role checks to analytics, and remove default secret and demo-account fallbacks.
+- Rate limiting and refresh-token rotation.
+- Frontend component and end-to-end tests; CI pipeline running the backend suites.
+- Document uploads (KYC) using Supabase Storage.
+- Payment milestone schedules, refunds and e-invoicing.
+- More languages for the assistant.
+
+---
+
+## Author and Contact
+
+**Sakib Faiyaj Attar**
+
+- GitHub: [github.com/sakibgitacc](https://github.com/sakibgitacc)
+- Portfolio: [sakib-portfolio-rho.vercel.app](https://sakib-portfolio-rho.vercel.app)
+- LinkedIn: [linkedin.com/in/sakibattar](https://www.linkedin.com/in/sakibattar)
