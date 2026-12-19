@@ -84,41 +84,55 @@ Notes:
 
 ## Application Screenshots
 
-### Authentication & Buyer Portal
+Screenshots are from the deployed application. Click any image to open it full size.
 
-| Login & Registration | Buyer Dashboard |
-| :---: | :---: |
-| ![Login & Registration](docs/screenshots/login-register.jpg) | ![Buyer Dashboard](docs/screenshots/buyer-dashboard.jpg) |
+### Authentication and Buyer Portal
 
-| My Enquiries | Multilingual AI Property Advisor (Gujarati) |
-| :---: | :---: |
-| ![My Enquiries](docs/screenshots/buyer-enquiries.jpg) | ![AI Property Assistant](docs/screenshots/ai-property-assistant.png) |
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/01-login-persona.jpg"><img src="docs/screenshots/01-login-persona.jpg" alt="Login and registration"></a><br><sub><b>Login and registration</b></sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/02-buyer-dashboard.jpg"><img src="docs/screenshots/02-buyer-dashboard.jpg" alt="Buyer dashboard"></a><br><sub><b>Buyer dashboard</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/03-buyer-enquiries.jpg"><img src="docs/screenshots/03-buyer-enquiries.jpg" alt="My enquiries"></a><br><sub><b>My enquiries</b></sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/04-ai-advisor-multilingual.png"><img src="docs/screenshots/04-ai-advisor-multilingual.png" alt="AI property advisor in Gujarati"></a><br><sub><b>Multilingual AI property advisor (Gujarati)</b></sub></td>
+  </tr>
+</table>
 
-### Communication & Video Consultations
+### Communication and Video Consultations
 
-| In-App Chat (Sales Executive) | Video Consultation Request |
-| :---: | :---: |
-| ![In-App Chat](docs/screenshots/in-app-chat.png) | ![Video Consultation Request](docs/screenshots/video-consultation-request.jpg) |
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/08-in-app-chat.png"><img src="docs/screenshots/08-in-app-chat.png" alt="In-app chat"></a><br><sub><b>In-app chat with a Sales Executive</b></sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/05-video-consultation-request.jpg"><img src="docs/screenshots/05-video-consultation-request.jpg" alt="Video consultation request"></a><br><sub><b>Video consultation request</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/06-video-consultation-room.png"><img src="docs/screenshots/06-video-consultation-room.png" alt="Consultation room ready"></a><br><sub><b>Consultation room ready</b></sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/07-jitsi-video-call.png"><img src="docs/screenshots/07-jitsi-video-call.png" alt="Live Jitsi video meeting"></a><br><sub><b>Live Jitsi video meeting</b></sub></td>
+  </tr>
+</table>
 
-| Consultation Room Ready | Live Jitsi Video Meeting |
-| :---: | :---: |
-| ![Video Consultation Room](docs/screenshots/video-consultation-room.png) | ![Jitsi Video Meeting](docs/screenshots/jitsi-video-meeting.png) |
+### Payments
 
-### Payments & Official Receipts
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/09-buyer-payments-ledger.jpg"><img src="docs/screenshots/09-buyer-payments-ledger.jpg" alt="Buyer payment ledger"></a><br><sub><b>Payment ledger (Razorpay)</b></sub></td>
+    <td></td>
+  </tr>
+</table>
 
-| Payment Ledger (Razorpay) | Official PDF Receipts |
-| :---: | :---: |
-| ![Buyer Payments](docs/screenshots/buyer-payments.jpg) | ![Buyer Receipts](docs/screenshots/buyer-receipts.jpg) |
+### Admin and Sales Team Dashboards
 
-### Admin & Sales Team Dashboards
-
-| Super Admin Dashboard | Sales Head Dashboard |
-| :---: | :---: |
-| ![Super Admin Dashboard](docs/screenshots/super-admin-dashboard.jpg) | ![Sales Head Dashboard](docs/screenshots/sales-head-dashboard.jpg) |
-
-| Sales Executive Workstation |
-| :---: |
-| ![Sales Executive Dashboard](docs/screenshots/sales-executive-dashboard.jpg) |
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/10-super-admin-dashboard.jpg"><img src="docs/screenshots/10-super-admin-dashboard.jpg" alt="Super Admin dashboard"></a><br><sub><b>Super Admin dashboard</b></sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/11-sales-head-dashboard.jpg"><img src="docs/screenshots/11-sales-head-dashboard.jpg" alt="Sales Head dashboard"></a><br><sub><b>Sales Head dashboard</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/12-sales-executive-dashboard.jpg"><img src="docs/screenshots/12-sales-executive-dashboard.jpg" alt="Sales Executive dashboard"></a><br><sub><b>Sales Executive dashboard</b></sub></td>
+    <td></td>
+  </tr>
+</table>
 | 11 | Booking and payment | Property booking | `property-booking.png` | Buyer dashboard |
 | 12 | Real-time communication | In-app chat | `real-time-chat.png` | Dashboard chat modal |
 | 13 | Real-time communication | Video consultation | `video-consultation.png` | `/call/:token` |
