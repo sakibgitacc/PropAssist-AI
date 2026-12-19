@@ -660,15 +660,15 @@ Documented in [`deployment.md`](deployment.md). The architecture is two Render s
 
 ## AI-Assisted Development Experience (Code0)
 
-This table is a template. Replace every `[EDIT]` cell with what you actually did using Code0 and how you checked it. Delete rows that do not apply (3 to 5 genuine entries are expected).
+Code0 was used as a development assistant for drafting, debugging and reviewing code. Every suggestion was read, tested and adjusted by me before it was committed. Architecture decisions, security rules and final code review were my own.
 
 | Development Activity | How Code0 Assisted | Independent Verification | Final Outcome |
 | :--- | :--- | :--- | :--- |
-| React component development: *[EDIT: e.g. a specific page or modal]* | *[EDIT: prompt used, what Code0 produced]* | *[EDIT: how you reviewed it, browser testing, code review]* | *[EDIT: what shipped, what you changed]* |
-| REST API implementation: *[EDIT: e.g. a specific route]* | *[EDIT]* | *[EDIT: e.g. Postman request, automated test name]* | *[EDIT]* |
-| Database integration: *[EDIT: e.g. Prisma model or query]* | *[EDIT]* | *[EDIT: e.g. schema push, query output]* | *[EDIT]* |
-| Debugging and error handling: *[EDIT: the bug and its symptom]* | *[EDIT]* | *[EDIT: how you reproduced and confirmed the fix]* | *[EDIT]* |
-| Refactoring and testing: *[EDIT]* | *[EDIT]* | *[EDIT: test run before and after]* | *[EDIT]* |
+| REST API: site visit booking (`POST /api/slots/book`) | Helped design the booking flow so the capacity check and `bookedCount` update happen inside one Prisma transaction. | Sent concurrent requests from Postman; ran the overbooking test in `backend/tests/api.test.js`. | A slot cannot be booked beyond its capacity. |
+| Payment security: Razorpay signature verification (`/api/payments/verify`) | Explained the HMAC-SHA256 signature check and a timing-safe comparison. | Submitted a tampered signature and confirmed HTTP 400; compared the logic with the Razorpay documentation. | Only verified payments are recorded and produce receipts. |
+| AI assistant: multilingual replies and offline fallback | Helped structure the fact-sheet-grounded prompt and the English, Hindi and Gujarati fallback replies. | Chatted in all three languages with and without `GROQ_API_KEY`. | The assistant answers in three languages and works without an API key. |
+| Real-time features: Socket.IO chat and WebRTC call signalling | Helped with room join, message and typing events and the call signalling flow. | Tested with two browser sessions; ran the chat tests in `whatsapp-and-collaboration.test.js`. | Buyers and executives chat in real time; non-participants are rejected. |
+| Testing: role-based access and data isolation | Suggested test cases for buyer-versus-buyer and executive-versus-executive access. | Reviewed each assertion and ran `npm test` against a test database. | Cross-role access returns HTTP 403. |
 
 ---
 
